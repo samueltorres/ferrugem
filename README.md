@@ -4,7 +4,7 @@
 
 **An [Oxide Computer](https://oxide.computer)-inspired OKLCH color theme family with [Tokyo Night](https://github.com/folke/tokyonight.nvim) ergonomics.**
 
-*Built for **Ghostty**, **Rex**, **Neovim**, and **Zed** · **[Live Interactive Showcase →](https://samueltorres.github.io/ferrugem/)***
+*Built for **Ghostty**, **Rex**, **Herdr**, **Neovim**, and **Zed** · **[Live Interactive Showcase →](https://samueltorres.github.io/ferrugem/)***
 
 ![Ferrugem Palette Preview](assets/palette.svg)
 
@@ -105,6 +105,23 @@ cp themes/rex/ferrugem-light ~/.config/rex/themes/"Ferrugem Light"
 ```
 
 Or run `./themes/rex/install.sh`, then select **Ferrugem**, **Ferrugem Grass**, or **Ferrugem Light** in **Settings → Themes**.
+
+### Herdr
+
+Install directly into `~/.config/herdr/config.toml` (backs up your existing config, preserves all non-theme settings, validates with `herdr config check`, and reloads the running server):
+
+```bash
+./themes/herdr/install.sh ferrugem            # Ferrugem (Dark)
+# or:
+./themes/herdr/install.sh ferrugem-grass      # Ferrugem Grass
+./themes/herdr/install.sh ferrugem-rusty      # Ferrugem Rusty
+./themes/herdr/install.sh ferrugem-light      # Ferrugem Light
+./themes/herdr/install.sh ferrugem-auto       # Auto-switch Dark / Light
+./themes/herdr/install.sh ferrugem-grass-auto # Auto-switch Grass / Light
+./themes/herdr/install.sh ferrugem-rusty-auto # Auto-switch Rusty / Light
+```
+
+Or copy the `[theme]` and `[theme.custom]` blocks manually from any file in [`themes/herdr/`](themes/herdr/) into `~/.config/herdr/config.toml` and run `herdr server reload-config`.
 
 ### Neovim
 
