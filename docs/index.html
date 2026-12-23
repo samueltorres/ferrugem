@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en" data-variant="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferrugem — Oxide-Inspired OKLCH Color Theme</title>
+  <meta name="description" content="Ferrugem: an Oxide Computer-inspired OKLCH color theme family (Dark, Grass, Light) with Tokyo Night ergonomics for Ghostty, Rex, Neovim, and Zed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06100d;
+      --bg-dark: #040a08;
+      --bg-raise: #0d1715;
+      --bg-secondary: #131c19;
+      --bg-hover: #1b2321;
+      --bg-visual: #042920;
+      --border: #2c3432;
+      --border-subtle: #131c19;
+      --border-raise: #404644;
+      --fg: #e6e6e6;
+      --fg-raise: #f7f7f7;
+      --fg-default: #bababb;
+      --fg-secondary: #a3a4a5;
+      --fg-muted: #7e8382;
+      --fg-subtle: #5a605e;
+      --accent: #00d497;
+      --accent-bright: #37e6a8;
+      --accent-dim: #008a6c;
+      --accent-bg: #002621;
+      --cursor-fg: #06100d;
+      --syn-comment: #7e8382;
+      --syn-string: #70eab7;
+      --syn-escape: #80e3eb;
+      --syn-keyword: #d7b3ff;
+      --syn-operator: #c58cff;
+      --syn-function: #b2c3ff;
+      --syn-method: #8199fe;
+      --syn-type: #00cbd0;
+      --syn-constant: #febb55;
+      --syn-number: #f5d6ac;
+      --syn-builtin: #ffabb5;
+      --syn-parameter: #ffb9c1;
+      --syn-property: #bdccff;
+      --syn-tag: #ff6785;
+      --syn-punctuation: #a3a4a5;
+      --diag-error: #ff6785;
+      --diag-warning: #febb55;
+      --diag-info: #8199fe;
+      --diag-hint: #00d497;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-raise);
+    }
+
+    .brand-pip {
+      width: 10px;
+      height: 10px;
+      border-radius: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a { color: var(--fg-secondary); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .variant-switcher {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .variant-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .variant-btn:hover { color: var(--fg-raise); background: var(--bg-hover); }
+    .variant-btn.active {
+      background: var(--accent);
+      color: var(--cursor-fg);
+      font-weight: 600;
+    }
+
+    .variant-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
+      border: 1px solid currentColor;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "▸";
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      color: var(--fg-raise);
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 560px;
+      color: var(--fg-default);
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-raise);
+      color: var(--fg-secondary);
+      border-radius: var(--radius);
+    }
+
+    .badge.accent {
+      border-color: var(--accent-dim);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .rack-card {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .rack-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rack-id { color: var(--fg-raise); font-weight: 600; }
+    .rack-title { color: var(--accent); }
+
+    .rack-sleds {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rack-sled {
+      display: grid;
+      grid-template-columns: 22px 66px 64px 78px 1fr;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 100ms ease, color 100ms ease;
+    }
+
+    .rack-sled:hover { background: var(--bg-hover); color: var(--fg-raise); }
+    .rack-sled.active { background: var(--accent-bg); color: var(--accent); }
+
+    .sled-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 1px;
+      border: 1px solid var(--border-raise);
+      display: inline-block;
+    }
+
+    .rack-sled.active .sled-led { border-color: var(--accent); }
+    .sled-name { color: var(--fg-raise); font-weight: 500; }
+    .rack-sled.active .sled-name { color: var(--accent); }
+    .sled-ratio { text-align: right; color: var(--fg-muted); }
+
+    .rack-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rack-accent-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--fg-secondary);
+      font-size: 11px;
+    }
+
+    .rack-accent-bar {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 2px;
+      height: 12px;
+    }
+
+    .rack-accent-bar span {
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* Specimen Window */
+    .window {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-raise);
+      padding: 0 12px;
+      min-height: 40px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--fg-raise); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .window-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .code-body {
+      padding: 20px 24px;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 300px;
+    }
+
+    .ln {
+      display: inline-block;
+      width: 28px;
+      color: var(--fg-subtle);
+      user-select: none;
+      text-align: right;
+      margin-right: 16px;
+    }
+
+    .ln.active-ln { color: var(--accent); font-weight: 600; }
+    .code-line { display: block; padding: 0 6px; margin: 0 -6px; border-radius: 1px; }
+    .code-line.active-line { background: var(--bg-secondary); }
+
+    /* Syntax classes */
+    .sc { color: var(--syn-comment); font-style: italic; }
+    .ss { color: var(--syn-string); }
+    .se { color: var(--syn-escape); }
+    .sk { color: var(--syn-keyword); }
+    .so { color: var(--syn-operator); }
+    .sf { color: var(--syn-function); }
+    .sm { color: var(--syn-method); }
+    .st { color: var(--syn-type); }
+    .sn { color: var(--syn-number); }
+    .scon { color: var(--syn-constant); }
+    .sb { color: var(--syn-builtin); }
+    .sp { color: var(--syn-parameter); font-style: italic; }
+    .sprop { color: var(--syn-property); }
+    .stag { color: var(--syn-tag); }
+    .spunc { color: var(--syn-punctuation); }
+    .sacc { color: var(--accent); }
+
+    /* Palette Grid */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--fg-raise);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-secondary);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-raise);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .swatch:hover {
+      border-color: var(--accent);
+      background: var(--bg-secondary);
+    }
+
+    .swatch-chip {
+      height: 36px;
+      border-radius: 1px;
+      border: 1px solid var(--border);
+    }
+
+    .swatch-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--fg-raise);
+    }
+
+    .swatch-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+
+    .contrast-pill {
+      font-size: 10px;
+      padding: 1px 5px;
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      color: var(--fg-secondary);
+    }
+
+    /* ANSI strip */
+    .ansi-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+    }
+
+    /* OKLCH Scale Matrix */
+    .scale-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .scale-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-secondary);
+    }
+
+    .scale-steps {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+    }
+
+    .scale-cell {
+      height: 34px;
+      border-radius: 1px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      transition: transform 100ms ease, border-color 100ms ease;
+    }
+
+    .scale-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      z-index: 2;
+    }
+
+    /* Install panel */
+    .install-box {
+      position: relative;
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--fg-default);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-raise);
+      border: 1px solid var(--accent);
+      color: var(--fg-raise);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 1px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ansi-grid { grid-template-columns: repeat(4, 1fr); }
+      .scale-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-pip"></span>
+        <span>FERRUGEM</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#specimens">Specimens</a>
+        <a href="#palette">Palette</a>
+        <a href="#scales">OKLCH Scales</a>
+        <a href="#install">Install</a>
+      </nav>
+      <div class="variant-switcher" role="group" aria-label="Theme variant">
+        <button class="variant-btn active" data-set-variant="dark"><span class="variant-dot" style="background:#06100d"></span>Dark</button>
+        <button class="variant-btn" data-set-variant="grass"><span class="variant-dot" style="background:#17211e"></span>Grass</button>
+        <button class="variant-btn" data-set-variant="rusty"><span class="variant-dot" style="background:#1e110d"></span>Rusty</button>
+        <button class="variant-btn" data-set-variant="light"><span class="variant-dot" style="background:#fdfdfd"></span>Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">0x00 // OKLCH COLOR SYSTEM</div>
+        <h1>Phosphor precision for terminal &amp; editor.</h1>
+        <p>
+          <strong>Ferrugem</strong> blends <a href="https://oxide.computer" target="_blank" rel="noreferrer">Oxide Computer's</a>
+          perceptually uniform OKLCH design system with Tokyo Night's developer ergonomics—crafted for
+          <strong>Ghostty</strong>, <strong>Rex</strong>, <strong>Neovim</strong>, and <strong>Zed</strong>.
+        </p>
+        <div class="hero-meta">
+          <span class="badge accent">OKLCH → sRGB Gamut-Mapped</span>
+          <span class="badge">4 Variants: Dark · Grass · Rusty · Light</span>
+          <span class="badge">WCAG AA / AAA Verified</span>
+        </div>
+      </div>
+      <div class="rack-card" aria-label="Ferrugem Rack Variant Selector">
+        <div class="rack-header">
+          <span class="rack-id">RACK-0x01</span>
+          <span class="rack-title">FERRUGEM PALETTE SPEC</span>
+        </div>
+        <div class="rack-sleds">
+          <button class="rack-sled active" data-set-variant="dark">
+            <span class="sled-led" style="background:#06100d"></span>
+            <span>SLED 00</span>
+            <span class="sled-name">DARK</span>
+            <span>#06100d</span>
+            <span class="sled-ratio">15.5:1</span>
+          </button>
+          <button class="rack-sled" data-set-variant="grass">
+            <span class="sled-led" style="background:#17211e"></span>
+            <span>SLED 01</span>
+            <span class="sled-name">GRASS</span>
+            <span>#17211e</span>
+            <span class="sled-ratio">13.2:1</span>
+          </button>
+          <button class="rack-sled" data-set-variant="rusty">
+            <span class="sled-led" style="background:#1e110d"></span>
+            <span>SLED 02</span>
+            <span class="sled-name">RUSTY</span>
+            <span>#1e110d</span>
+            <span class="sled-ratio">14.7:1</span>
+          </button>
+          <button class="rack-sled" data-set-variant="light">
+            <span class="sled-led" style="background:#fdfdfd"></span>
+            <span>SLED 03</span>
+            <span class="sled-name">LIGHT</span>
+            <span>#fdfdfd</span>
+            <span class="sled-ratio">15.9:1</span>
+          </button>
+        </div>
+        <div class="rack-footer">
+          <div class="rack-accent-meta">
+            <span id="rack-accent-label">PHOSPHOR · oklch(0.77 0.1919 163.7)</span>
+            <span id="rack-accent-hex" style="color:var(--accent)">#00d497</span>
+          </div>
+          <div class="rack-accent-bar" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specimens">
+      <div class="eyebrow">0x01 // LIVE SPECIMENS</div>
+      <div class="section-head">
+        <h2>Code &amp; Terminal Preview</h2>
+        <span class="section-sub" id="specimen-variant-label">ACTIVE: FERRUGEM DARK (#06100D)</span>
+      </div>
+      <div class="window">
+        <div class="window-bar">
+          <div class="tabs" id="specimen-tabs">
+            <button class="tab-btn active" data-specimen="rust">sled.rs</button>
+            <button class="tab-btn" data-specimen="go">rack.go</button>
+            <button class="tab-btn" data-specimen="ts">console.tsx</button>
+            <button class="tab-btn" data-specimen="term">ghostty / rex</button>
+          </div>
+          <div class="window-status">UTF-8 · LF · OKLCH</div>
+        </div>
+        <pre class="code-body" id="specimen-code"></pre>
+      </div>
+    </section>
+
+    <section id="palette">
+      <div class="eyebrow">0x02 // SEMANTIC PALETTE</div>
+      <div class="section-head">
+        <h2>Click any token to copy</h2>
+        <span class="section-sub">WCAG 2.1 CONTRAST VS ACTIVE CANVAS</span>
+      </div>
+
+      <div class="group-label">Surfaces &amp; Borders</div>
+      <div class="swatch-grid" id="grid-surfaces"></div>
+
+      <div class="group-label">Syntax Tokens</div>
+      <div class="swatch-grid" id="grid-syntax"></div>
+
+      <div class="group-label">Diagnostics &amp; Git</div>
+      <div class="swatch-grid" id="grid-diag"></div>
+
+      <div class="group-label">ANSI 0–15 Terminal Palette</div>
+      <div class="ansi-grid" id="grid-ansi"></div>
+    </section>
+
+    <section id="scales">
+      <div class="eyebrow">0x03 // OKLCH SCALES</div>
+      <div class="section-head">
+        <h2>Full Perceptual Scale Matrix</h2>
+        <span class="section-sub">SOURCE: @OXIDE/DESIGN-SYSTEM + PHOSPHOR SURFACES</span>
+      </div>
+      <div id="scale-matrix"></div>
+    </section>
+
+    <section id="install">
+      <div class="eyebrow">0x04 // INTEGRATIONS</div>
+      <div class="section-head">
+        <h2>Install Ferrugem</h2>
+        <span class="section-sub">GHOSTTY · REX · NEOVIM · ZED</span>
+      </div>
+      <div class="window install-box">
+        <div class="window-bar">
+          <div class="tabs" id="install-tabs">
+            <button class="tab-btn active" data-install="ghostty">Ghostty</button>
+            <button class="tab-btn" data-install="rex">Rex</button>
+            <button class="tab-btn" data-install="nvim">Neovim</button>
+            <button class="tab-btn" data-install="zed">Zed</button>
+          </div>
+          <button class="copy-btn" id="copy-install">Copy Snippet</button>
+        </div>
+        <pre class="code-body" id="install-code" style="min-height: 220px;"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>FERRUGEM // OXIDE-INSPIRED OKLCH THEME</span>
+    <span>MIT LICENSE · <a href="https://github.com/samueltorres/ferrugem">GITHUB</a></span>
+  </footer>
+
+  <div class="toast" id="toast"><span class="toast-dot" id="toast-dot"></span><span id="toast-msg">Copied</span></div>
+
+  <script src="palette-data.js"></script>
+  <script>
+    const DATA = window.FERRUGEM_PALETTE;
+    let activeVariant = "dark";
+    let activeSpecimen = "rust";
+    let activeInstall = "ghostty";
+
+    function relLum(hex) {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+
+    function contrast(h1, h2) {
+      let l1 = relLum(h1), l2 = relLum(h2);
+      if (l1 < l2) [l1, l2] = [l2, l1];
+      return ((l1 + 0.05) / (l2 + 0.05)).toFixed(1) + ":1";
+    }
+
+    let toastTimer;
+    function showToast(msg, color) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      const dot = document.getElementById("toast-dot");
+      dot.style.background = color || "var(--accent)";
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function copyText(text, color) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast(`Copied ${text}`, color);
+    }
+
+    function applyVariant(key) {
+      activeVariant = key;
+      const v = DATA.variants[key];
+      const u = v.ui, s = v.syntax, d = v.diagnostic;
+      const r = document.documentElement.style;
+      document.documentElement.dataset.variant = key;
+
+      const vars = {
+        "--bg": u.bg, "--bg-dark": u.bg_dark, "--bg-raise": u.bg_raise,
+        "--bg-secondary": u.bg_secondary, "--bg-hover": u.bg_hover, "--bg-visual": u.bg_visual,
+        "--border": u.border, "--border-subtle": u.border_subtle, "--border-raise": u.border_raise,
+        "--fg": u.fg, "--fg-raise": u.fg_raise, "--fg-default": u.fg_default,
+        "--fg-secondary": u.fg_secondary, "--fg-muted": u.fg_muted, "--fg-subtle": u.fg_subtle,
+        "--accent": u.accent, "--accent-bright": u.accent_bright, "--accent-dim": u.accent_dim,
+        "--accent-bg": u.accent_bg, "--cursor-fg": u.cursor_fg,
+        "--syn-comment": s.comment, "--syn-string": s.string, "--syn-escape": s.string_escape,
+        "--syn-keyword": s.keyword, "--syn-operator": s.operator, "--syn-function": s.function,
+        "--syn-method": s.method, "--syn-type": s.type, "--syn-constant": s.constant,
+        "--syn-number": s.number, "--syn-builtin": s.builtin, "--syn-parameter": s.parameter,
+        "--syn-property": s.property, "--syn-tag": s.tag, "--syn-punctuation": s.punctuation,
+        "--diag-error": d.error, "--diag-warning": d.warning, "--diag-info": d.info, "--diag-hint": d.hint,
+      };
+      for (const [k, val] of Object.entries(vars)) r.setProperty(k, val);
+
+      document.querySelectorAll("[data-set-variant]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.setVariant === key);
+      });
+      const accentMeta = {
+        dark: "PHOSPHOR · oklch(0.77 0.1919 163.7)",
+        grass: "PHOSPHOR · oklch(0.77 0.1919 163.7)",
+        rusty: "COPPER-RUST · oklch(0.755 0.160 42.0)",
+        light: "OXIDE INK · oklch(0.474 0.1481 173.7)",
+      };
+      document.getElementById("rack-accent-label").textContent = accentMeta[key] || accentMeta.dark;
+      document.getElementById("rack-accent-hex").textContent = u.accent;
+      document.getElementById("specimen-variant-label").textContent =
+        `ACTIVE: ${v.name.toUpperCase()} (${u.bg.toUpperCase()})`;
+
+      renderPalettes(v);
+      renderSpecimen();
+    }
+
+    function swatchCard(label, hex, canvasBg) {
+      const div = document.createElement("div");
+      div.className = "swatch";
+      div.innerHTML = `
+        <div class="swatch-chip" style="background:${hex}"></div>
+        <div class="swatch-name">${label}</div>
+        <div class="swatch-meta"><span>${hex}</span><span class="contrast-pill">${contrast(hex, canvasBg)}</span></div>
+      `;
+      div.onclick = () => copyText(hex, hex);
+      return div;
+    }
+
+    function renderPalettes(v) {
+      const bg = v.ui.bg;
+      const surfEl = document.getElementById("grid-surfaces");
+      surfEl.innerHTML = "";
+      [
+        ["bg (canvas)", v.ui.bg], ["bg_dark (chrome)", v.ui.bg_dark],
+        ["bg_raise", v.ui.bg_raise], ["bg_secondary", v.ui.bg_secondary],
+        ["bg_hover", v.ui.bg_hover], ["border", v.ui.border],
+        ["fg (primary)", v.ui.fg], ["fg_default", v.ui.fg_default],
+        ["fg_muted", v.ui.fg_muted], ["accent (phosphor)", v.ui.accent],
+        ["accent_bright", v.ui.accent_bright], ["accent_bg", v.ui.accent_bg],
+      ].forEach(([l, h]) => surfEl.appendChild(swatchCard(l, h, bg)));
+
+      const synEl = document.getElementById("grid-syntax");
+      synEl.innerHTML = "";
+      Object.entries(v.syntax).forEach(([k, h]) => synEl.appendChild(swatchCard(k, h, bg)));
+
+      const diagEl = document.getElementById("grid-diag");
+      diagEl.innerHTML = "";
+      [
+        ["error", v.diagnostic.error], ["warning", v.diagnostic.warning],
+        ["info", v.diagnostic.info], ["hint", v.diagnostic.hint],
+        ["git.add", v.git.add], ["git.change", v.git.change], ["git.delete", v.git.delete],
+      ].forEach(([l, h]) => diagEl.appendChild(swatchCard(l, h, bg)));
+
+      const ansiNames = [
+        "0 black", "1 red", "2 green", "3 yellow", "4 blue", "5 magenta", "6 cyan", "7 white",
+        "8 br-black", "9 br-red", "10 br-green", "11 br-yellow", "12 br-blue", "13 br-magenta", "14 br-cyan", "15 br-white"
+      ];
+      const ansiEl = document.getElementById("grid-ansi");
+      ansiEl.innerHTML = "";
+      v.ansi.forEach((h, i) => ansiEl.appendChild(swatchCard(ansiNames[i], h, bg)));
+    }
+
+    function renderScales() {
+      const container = document.getElementById("scale-matrix");
+      container.innerHTML = "";
+      for (const [name, steps] of Object.entries(DATA.scales_hex)) {
+        const row = document.createElement("div");
+        row.className = "scale-row";
+        const label = document.createElement("div");
+        label.className = "scale-name";
+        label.textContent = name;
+        const strip = document.createElement("div");
+        strip.className = "scale-steps";
+        Object.entries(steps)
+          .sort((a, b) => Number(a[0]) - Number(b[0]))
+          .forEach(([step, hex]) => {
+            const cell = document.createElement("div");
+            cell.className = "scale-cell";
+            cell.style.background = hex;
+            cell.style.color = relLum(hex) > 0.35 ? "#06100d" : "#e6e6e6";
+            cell.textContent = step;
+            cell.title = `${name}-${step}: ${hex}`;
+            cell.onclick = () => copyText(hex, hex);
+            strip.appendChild(cell);
+          });
+        row.append(label, strip);
+        container.appendChild(row);
+      }
+    }
+
+    const SPECIMENS = {
+      rust: [
+        `<span class="sc">// Oxide rack sled telemetry — Ferrugem OKLCH syntax specimen</span>`,
+        `<span class="sk">use</span> <span class="sprop">std</span><span class="spunc">::</span><span class="sprop">time</span><span class="spunc">::</span><span class="st">Duration</span><span class="spunc">;</span>`,
+        ``,
+        `<span class="scon">#[derive(Debug, Clone)]</span>`,
+        `<span class="sk">pub struct</span> <span class="st">SledStatus</span> <span class="spunc">{</span>`,
+        `    <span class="sk">pub</span> <span class="sprop">slot</span><span class="spunc">:</span> <span class="st">u8</span><span class="spunc">,</span>`,
+        `    <span class="sk">pub</span> <span class="sprop">serial</span><span class="spunc">:</span> <span class="st">&amp;'static str</span><span class="spunc">,</span>`,
+        `    <span class="sk">pub</span> <span class="sprop">temp_c</span><span class="spunc">:</span> <span class="st">f32</span><span class="spunc">,</span>`,
+        `    <span class="sk">pub</span> <span class="sprop">healthy</span><span class="spunc">:</span> <span class="st">bool</span><span class="spunc">,</span>`,
+        `<span class="spunc">}</span>`,
+        ``,
+        `<span class="sk">pub fn</span> <span class="sf">probe_sled</span><span class="spunc">(</span><span class="sp">slot</span><span class="spunc">:</span> <span class="st">u8</span><span class="spunc">,</span> <span class="sp">timeout</span><span class="spunc">:</span> <span class="st">Duration</span><span class="spunc">)</span> <span class="so">-&gt;</span> <span class="st">Result</span><span class="spunc">&lt;</span><span class="st">SledStatus</span><span class="spunc">,</span> <span class="st">&amp;'static str</span><span class="spunc">&gt;</span> <span class="spunc">{</span>`,
+        `    <span class="sk">if</span> <span class="sp">slot</span> <span class="so">&gt;=</span> <span class="sn">32</span> <span class="spunc">{</span> <span class="sk">return</span> <span class="sb">Err</span><span class="spunc">(</span><span class="ss">"slot out of rack bounds\\n"</span><span class="spunc">); }</span>`,
+        `    <span class="sb">Ok</span><span class="spunc">(</span><span class="st">SledStatus</span> <span class="spunc">{</span> <span class="sprop">slot</span><span class="spunc">,</span> <span class="sprop">serial</span><span class="spunc">:</span> <span class="ss">"OXV2-GIMLET-0x01"</span><span class="spunc">,</span> <span class="sprop">temp_c</span><span class="spunc">:</span> <span class="sn">38.4</span><span class="spunc">,</span> <span class="sprop">healthy</span><span class="spunc">:</span> <span class="scon">true</span> <span class="spunc">})</span>`,
+        `<span class="spunc">}</span>`,
+      ],
+      go: [
+        `<span class="sc">// Control plane rack reconciliation loop</span>`,
+        `<span class="sk">package</span> <span class="sprop">rack</span>`,
+        ``,
+        `<span class="sk">type</span> <span class="st">Sled</span> <span class="sk">struct</span> <span class="spunc">{</span>`,
+        `    <span class="sprop">Slot</span>    <span class="st">int</span>`,
+        `    <span class="sprop">Label</span>   <span class="st">string</span>`,
+        `    <span class="sprop">Online</span>  <span class="st">bool</span>`,
+        `<span class="spunc">}</span>`,
+        ``,
+        `<span class="sk">func</span> <span class="spunc">(</span><span class="sp">s</span> <span class="so">*</span><span class="st">Sled</span><span class="spunc">)</span> <span class="sm">Boot</span><span class="spunc">(</span><span class="sp">ctx</span> <span class="st">context.Context</span><span class="spunc">)</span> <span class="st">error</span> <span class="spunc">{</span>`,
+        `    <span class="sk">if</span> <span class="so">!</span><span class="sp">s</span><span class="spunc">.</span><span class="sprop">Online</span> <span class="spunc">{</span>`,
+        `        <span class="sk">return</span> <span class="sprop">fmt</span><span class="spunc">.</span><span class="sf">Errorf</span><span class="spunc">(</span><span class="ss">"sled %02d (%s) offline"</span><span class="spunc">,</span> <span class="sp">s</span><span class="spunc">.</span><span class="sprop">Slot</span><span class="spunc">,</span> <span class="sp">s</span><span class="spunc">.</span><span class="sprop">Label</span><span class="spunc">)</span>`,
+        `    <span class="spunc">}</span>`,
+        `    <span class="sk">return</span> <span class="scon">nil</span>`,
+        `<span class="spunc">}</span>`,
+      ],
+      ts: [
+        `<span class="sc">// Oxide web console telemetry badge</span>`,
+        `<span class="sk">export interface</span> <span class="st">RackBadgeProps</span> <span class="spunc">{</span>`,
+        `  <span class="sprop">sledId</span><span class="spunc">:</span> <span class="st">string</span><span class="spunc">;</span>`,
+        `  <span class="sprop">healthy</span><span class="spunc">:</span> <span class="st">boolean</span><span class="spunc">;</span>`,
+        `<span class="spunc">}</span>`,
+        ``,
+        `<span class="sk">export function</span> <span class="sf">RackBadge</span><span class="spunc">({</span> <span class="sp">sledId</span><span class="spunc">,</span> <span class="sp">healthy</span> <span class="spunc">}:</span> <span class="st">RackBadgeProps</span><span class="spunc">) {</span>`,
+        `  <span class="sk">const</span> <span class="sprop">status</span> <span class="so">=</span> <span class="sp">healthy</span> <span class="so">?</span> <span class="ss">"ONLINE"</span> <span class="so">:</span> <span class="ss">"FAULT"</span><span class="spunc">;</span>`,
+        `  <span class="sk">return</span> <span class="spunc">(</span>`,
+        `    <span class="spunc">&lt;</span><span class="stag">span</span> <span class="scon">data-state</span><span class="so">=</span><span class="spunc">{</span><span class="sprop">status</span><span class="spunc">}</span> <span class="scon">className</span><span class="so">=</span><span class="ss">"text-mono-sm border-accent"</span><span class="spunc">&gt;</span>`,
+        `      <span class="sacc">▸</span> <span class="spunc">{</span><span class="sp">sledId</span><span class="spunc">}</span> · <span class="spunc">{</span><span class="sprop">status</span><span class="spunc">}</span>`,
+        `    <span class="spunc">&lt;/</span><span class="stag">span</span><span class="spunc">&gt;</span>`,
+        `  <span class="spunc">);</span>`,
+        `<span class="spunc">}</span>`,
+      ],
+      term: [
+        `<span class="sacc">samuel@rack-01</span> <span class="sf">~/src/ferrugem</span> <span class="sk">main</span> <span class="sacc">❯</span> python3 scripts/build.py`,
+        `<span class="ss">Generated Ferrugem themes successfully!</span>`,
+        ``,
+        `  <span class="spunc">[</span><span class="sacc">Ferrugem      </span><span class="spunc">]</span> bg=<span class="scon">#06100d</span>  fg=#e6e6e6 <span class="sc">(15.47:1)</span>  accent=<span class="sacc">#00d497</span>`,
+        `  <span class="spunc">[</span><span class="sacc">Ferrugem Grass</span><span class="spunc">]</span> bg=<span class="scon">#17211e</span>  fg=#e6e6e6 <span class="sc">(13.22:1)</span>  accent=<span class="sacc">#00d497</span>`,
+        `  <span class="spunc">[</span><span class="sacc">Ferrugem Rusty</span><span class="spunc">]</span> bg=<span class="scon">#1e110d</span>  fg=#ede5e0 <span class="sc">(14.80:1)</span>  accent=<span class="scon">#ff8b5d</span>`,
+        `  <span class="spunc">[</span><span class="sacc">Ferrugem Light</span><span class="spunc">]</span> bg=<span class="scon">#fdfdfd</span>  fg=#1f2124 <span class="sc">(15.87:1)</span>  accent=<span class="sacc">#006c58</span>`,
+        ``,
+        `<span class="sacc">samuel@rack-01</span> <span class="sf">~/src/ferrugem</span> <span class="sk">main</span> <span class="sacc">❯</span> git status -sb`,
+        `<span class="sacc">## main</span>`,
+        `<span class="sacc"> M</span> scripts/build.py`,
+        `<span class="sm"> M</span> themes/zed/themes/ferrugem.json`,
+        `<span class="stag"> D</span> colors/ferrugem-storm.lua`,
+        `<span class="scon">??</span> docs/index.html`,
+      ],
+    };
+
+    function renderSpecimen() {
+      const lines = SPECIMENS[activeSpecimen];
+      const el = document.getElementById("specimen-code");
+      const activeIdx = activeSpecimen === "term" ? -1 : 4;
+      el.innerHTML = lines.map((line, i) => {
+        const isAct = i === activeIdx;
+        const ln = activeSpecimen === "term" ? "" : `<span class="ln ${isAct ? "active-ln" : ""}">${i + 1}</span>`;
+        return `<span class="code-line ${isAct ? "active-line" : ""}">${ln}${line}</span>`;
+      }).join("");
+    }
+
+    const INSTALLS = {
+      ghostty: `# Copy themes into Ghostty
+mkdir -p ~/.config/ghostty/themes
+cp themes/ghostty/* ~/.config/ghostty/themes/
+
+# Add to ~/.config/ghostty/config
+theme = light:ferrugem-light,dark:ferrugem
+# or use Grass for dark mode:
+# theme = light:ferrugem-light,dark:ferrugem-grass`,
+      rex: `# Copy or symlink into Rex's themes directory
+mkdir -p ~/.config/rex/themes
+cp themes/rex/ferrugem       ~/.config/rex/themes/Ferrugem
+cp themes/rex/ferrugem-grass ~/.config/rex/themes/"Ferrugem Grass"
+cp themes/rex/ferrugem-light ~/.config/rex/themes/"Ferrugem Light"
+
+# Or run the CLI importer:
+./themes/rex/install.sh`,
+      nvim: `-- With lazy.nvim
+{
+  "samueltorres/ferrugem",
+  lazy = false,
+  priority = 1000,
+  opts = {
+    style = "dark", -- "dark" | "grass" | "light"
+    transparent = false,
+    terminal_colors = true,
+  },
+  config = function(_, opts)
+    require("ferrugem").setup(opts)
+    vim.cmd.colorscheme("ferrugem") -- or "ferrugem-grass" / "ferrugem-light"
+  end,
+}`,
+      zed: `# Copy the theme family into Zed
+mkdir -p ~/.config/zed/themes
+cp themes/zed/themes/ferrugem.json ~/.config/zed/themes/
+
+# Add to ~/.config/zed/settings.json
+"theme": {
+  "mode": "system",
+  "light": "Ferrugem Light",
+  "dark": "Ferrugem Grass"
+}`,
+    };
+
+    function renderInstall() {
+      document.getElementById("install-code").textContent = INSTALLS[activeInstall];
+    }
+
+    document.querySelectorAll("[data-set-variant]").forEach((b) => {
+      b.onclick = () => applyVariant(b.dataset.setVariant);
+    });
+    document.querySelectorAll("#specimen-tabs .tab-btn").forEach((b) => {
+      b.onclick = () => {
+        activeSpecimen = b.dataset.specimen;
+        document.querySelectorAll("#specimen-tabs .tab-btn").forEach((t) => t.classList.toggle("active", t === b));
+        renderSpecimen();
+      };
+    });
+    document.querySelectorAll("#install-tabs .tab-btn").forEach((b) => {
+      b.onclick = () => {
+        activeInstall = b.dataset.install;
+        document.querySelectorAll("#install-tabs .tab-btn").forEach((t) => t.classList.toggle("active", t === b));
+        renderInstall();
+      };
+    });
+    document.getElementById("copy-install").onclick = () => {
+      copyText(INSTALLS[activeInstall]);
+    };
+
+    renderScales();
+    renderInstall();
+    applyVariant("dark");
+  </script>
+</body>
+</html>

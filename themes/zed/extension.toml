@@ -1,0 +1,7 @@
+id = "ferrugem"
+name = "Ferrugem"
+description = "Oxide Computer-inspired OKLCH color theme (Dark, Grass, Rusty, Light) with Tokyo Night ergonomics."
+version = "0.1.0"
+schema_version = 1
+authors = ["Samuel Torres"]
+repository = "https://github.com/samueltorres/ferrugem"

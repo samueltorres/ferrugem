@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="648" viewBox="0 0 728 648">
+  <rect width="728" height="648" rx="6" fill="#040a08"/>
+  
+  <g>
+    <rect x="16" y="16" width="340" height="300" rx="4" fill="#06100d" stroke="#2c3432" stroke-width="1.25"/>
+    <rect x="32" y="34" width="8" height="8" rx="1" fill="#00d497"/>
+    <text x="48" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#f7f7f7" letter-spacing="0.06em">FERRUGEM</text>
+    <text x="340" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#7e8382">#06100d</text>
+    <line x1="32" y1="58" x2="340" y2="58" stroke="#2c3432" stroke-width="1"/>
+    <rect x="32" y="76" width="46" height="19" rx="2" fill="#06100d" stroke="#2c3432" stroke-width="0.75"/><rect x="84" y="76" width="46" height="19" rx="2" fill="#0d1715" stroke="#2c3432" stroke-width="0.75"/><rect x="136" y="76" width="46" height="19" rx="2" fill="#131c19" stroke="#2c3432" stroke-width="0.75"/><rect x="188" y="76" width="46" height="19" rx="2" fill="#2c3432" stroke="#2c3432" stroke-width="0.75"/><rect x="240" y="76" width="46" height="19" rx="2" fill="#00d497" stroke="#2c3432" stroke-width="0.75"/><rect x="292" y="76" width="46" height="19" rx="2" fill="#70eab7" stroke="#2c3432" stroke-width="0.75"/><rect x="32" y="102" width="46" height="19" rx="2" fill="#00cbd0" stroke="#2c3432" stroke-width="0.75"/><rect x="84" y="102" width="46" height="19" rx="2" fill="#b2c3ff" stroke="#2c3432" stroke-width="0.75"/><rect x="136" y="102" width="46" height="19" rx="2" fill="#d7b3ff" stroke="#2c3432" stroke-width="0.75"/><rect x="188" y="102" width="46" height="19" rx="2" fill="#febb55" stroke="#2c3432" stroke-width="0.75"/><rect x="240" y="102" width="46" height="19" rx="2" fill="#ffabb5" stroke="#2c3432" stroke-width="0.75"/><rect x="292" y="102" width="46" height="19" rx="2" fill="#ff6785" stroke="#2c3432" stroke-width="0.75"/>
+    
+  <rect x="32" y="138" width="308" height="148" rx="2" fill="#040a08" stroke="#2c3432" stroke-width="1"/>
+  <text x="42" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7e8382" font-style="italic">// sled telemetry [dark]</text>
+  <text x="42" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">pub struct</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#00cbd0">Sled</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="42" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  slot</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="42" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  rev</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">&amp;str</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="42" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#a3a4a5">}</tspan>
+  </text>
+  <text x="42" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">fn</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#b2c3ff">boot</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#ffb9c1" font-style="italic">n</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">) </tspan><tspan fill="#c58cff">-&gt;</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#00cbd0">bool</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="42" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#ffabb5">  println!</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#70eab7">"gimlet-{n}"</tspan><tspan fill="#a3a4a5">); </tspan><tspan fill="#febb55">true</tspan>
+  </text>
+  </g>
+  <g>
+    <rect x="372" y="16" width="340" height="300" rx="4" fill="#17211e" stroke="#39403e" stroke-width="1.25"/>
+    <rect x="388" y="34" width="8" height="8" rx="1" fill="#00d497"/>
+    <text x="404" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#f7f7f7" letter-spacing="0.06em">FERRUGEM GRASS</text>
+    <text x="696" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#858b89">#17211e</text>
+    <line x1="388" y1="58" x2="696" y2="58" stroke="#39403e" stroke-width="1"/>
+    <rect x="388" y="76" width="46" height="19" rx="2" fill="#17211e" stroke="#39403e" stroke-width="0.75"/><rect x="440" y="76" width="46" height="19" rx="2" fill="#1f2926" stroke="#39403e" stroke-width="0.75"/><rect x="492" y="76" width="46" height="19" rx="2" fill="#262f2c" stroke="#39403e" stroke-width="0.75"/><rect x="544" y="76" width="46" height="19" rx="2" fill="#39403e" stroke="#39403e" stroke-width="0.75"/><rect x="596" y="76" width="46" height="19" rx="2" fill="#00d497" stroke="#39403e" stroke-width="0.75"/><rect x="648" y="76" width="46" height="19" rx="2" fill="#70eab7" stroke="#39403e" stroke-width="0.75"/><rect x="388" y="102" width="46" height="19" rx="2" fill="#00cbd0" stroke="#39403e" stroke-width="0.75"/><rect x="440" y="102" width="46" height="19" rx="2" fill="#b2c3ff" stroke="#39403e" stroke-width="0.75"/><rect x="492" y="102" width="46" height="19" rx="2" fill="#d7b3ff" stroke="#39403e" stroke-width="0.75"/><rect x="544" y="102" width="46" height="19" rx="2" fill="#febb55" stroke="#39403e" stroke-width="0.75"/><rect x="596" y="102" width="46" height="19" rx="2" fill="#ffabb5" stroke="#39403e" stroke-width="0.75"/><rect x="648" y="102" width="46" height="19" rx="2" fill="#ff6785" stroke="#39403e" stroke-width="0.75"/>
+    
+  <rect x="388" y="138" width="308" height="148" rx="2" fill="#0f1a17" stroke="#39403e" stroke-width="1"/>
+  <text x="398" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#858b89" font-style="italic">// sled telemetry [grass]</text>
+  <text x="398" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">pub struct</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#00cbd0">Sled</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="398" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  slot</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="398" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  rev</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">&amp;str</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="398" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#a3a4a5">}</tspan>
+  </text>
+  <text x="398" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">fn</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#b2c3ff">boot</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#ffb9c1" font-style="italic">n</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">) </tspan><tspan fill="#c58cff">-&gt;</tspan><tspan fill="#e6e6e6"> </tspan><tspan fill="#00cbd0">bool</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="398" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#ffabb5">  println!</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#70eab7">"gimlet-{n}"</tspan><tspan fill="#a3a4a5">); </tspan><tspan fill="#febb55">true</tspan>
+  </text>
+  </g>
+  <g>
+    <rect x="16" y="332" width="340" height="300" rx="4" fill="#1e110d" stroke="#403531" stroke-width="1.25"/>
+    <rect x="32" y="350" width="8" height="8" rx="1" fill="#ff8b5d"/>
+    <text x="48" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#f8f4f3" letter-spacing="0.06em">FERRUGEM RUSTY</text>
+    <text x="340" y="358" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8e8380">#1e110d</text>
+    <line x1="32" y1="374" x2="340" y2="374" stroke="#403531" stroke-width="1"/>
+    <rect x="32" y="392" width="46" height="19" rx="2" fill="#1e110d" stroke="#403531" stroke-width="0.75"/><rect x="84" y="392" width="46" height="19" rx="2" fill="#251915" stroke="#403531" stroke-width="0.75"/><rect x="136" y="392" width="46" height="19" rx="2" fill="#2c201c" stroke="#403531" stroke-width="0.75"/><rect x="188" y="392" width="46" height="19" rx="2" fill="#403531" stroke="#403531" stroke-width="0.75"/><rect x="240" y="392" width="46" height="19" rx="2" fill="#ff8b5d" stroke="#403531" stroke-width="0.75"/><rect x="292" y="392" width="46" height="19" rx="2" fill="#70eab7" stroke="#403531" stroke-width="0.75"/><rect x="32" y="418" width="46" height="19" rx="2" fill="#00cbd0" stroke="#403531" stroke-width="0.75"/><rect x="84" y="418" width="46" height="19" rx="2" fill="#b2c3ff" stroke="#403531" stroke-width="0.75"/><rect x="136" y="418" width="46" height="19" rx="2" fill="#d7b3ff" stroke="#403531" stroke-width="0.75"/><rect x="188" y="418" width="46" height="19" rx="2" fill="#febb55" stroke="#403531" stroke-width="0.75"/><rect x="240" y="418" width="46" height="19" rx="2" fill="#ffabb5" stroke="#403531" stroke-width="0.75"/><rect x="292" y="418" width="46" height="19" rx="2" fill="#ff6785" stroke="#403531" stroke-width="0.75"/>
+    
+  <rect x="32" y="454" width="308" height="148" rx="2" fill="#170b07" stroke="#403531" stroke-width="1"/>
+  <text x="42" y="474" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#8e8380" font-style="italic">// sled telemetry [rusty]</text>
+  <text x="42" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">pub struct</tspan><tspan fill="#ede4e1"> </tspan><tspan fill="#00cbd0">Sled</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="42" y="512" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  slot</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="42" y="530" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#bdccff">  rev</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">&amp;str</tspan><tspan fill="#a3a4a5">,</tspan>
+  </text>
+  <text x="42" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#a3a4a5">}</tspan>
+  </text>
+  <text x="42" y="568" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#d7b3ff">fn</tspan><tspan fill="#ede4e1"> </tspan><tspan fill="#b2c3ff">boot</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#ffb9c1" font-style="italic">n</tspan><tspan fill="#a3a4a5">: </tspan><tspan fill="#00cbd0">u8</tspan><tspan fill="#a3a4a5">) </tspan><tspan fill="#c58cff">-&gt;</tspan><tspan fill="#ede4e1"> </tspan><tspan fill="#00cbd0">bool</tspan><tspan fill="#a3a4a5"> {</tspan>
+  </text>
+  <text x="42" y="586" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#ffabb5">  println!</tspan><tspan fill="#a3a4a5">(</tspan><tspan fill="#70eab7">"gimlet-{n}"</tspan><tspan fill="#a3a4a5">); </tspan><tspan fill="#febb55">true</tspan>
+  </text>
+  </g>
+  <g>
+    <rect x="372" y="332" width="340" height="300" rx="4" fill="#fdfdfd" stroke="#dedede" stroke-width="1.25"/>
+    <rect x="388" y="350" width="8" height="8" rx="1" fill="#006c58"/>
+    <text x="404" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0b0e12" letter-spacing="0.06em">FERRUGEM LIGHT</text>
+    <text x="696" y="358" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#818284">#fdfdfd</text>
+    <line x1="388" y1="374" x2="696" y2="374" stroke="#dedede" stroke-width="1"/>
+    <rect x="388" y="392" width="46" height="19" rx="2" fill="#fdfdfd" stroke="#dedede" stroke-width="0.75"/><rect x="440" y="392" width="46" height="19" rx="2" fill="#f7f7f7" stroke="#dedede" stroke-width="0.75"/><rect x="492" y="392" width="46" height="19" rx="2" fill="#eeeeee" stroke="#dedede" stroke-width="0.75"/><rect x="544" y="392" width="46" height="19" rx="2" fill="#dedede" stroke="#dedede" stroke-width="0.75"/><rect x="596" y="392" width="46" height="19" rx="2" fill="#006c58" stroke="#dedede" stroke-width="0.75"/><rect x="648" y="392" width="46" height="19" rx="2" fill="#006c58" stroke="#dedede" stroke-width="0.75"/><rect x="388" y="418" width="46" height="19" rx="2" fill="#006874" stroke="#dedede" stroke-width="0.75"/><rect x="440" y="418" width="46" height="19" rx="2" fill="#545491" stroke="#dedede" stroke-width="0.75"/><rect x="492" y="418" width="46" height="19" rx="2" fill="#744587" stroke="#dedede" stroke-width="0.75"/><rect x="544" y="418" width="46" height="19" rx="2" fill="#755700" stroke="#dedede" stroke-width="0.75"/><rect x="596" y="418" width="46" height="19" rx="2" fill="#97373b" stroke="#dedede" stroke-width="0.75"/><rect x="648" y="418" width="46" height="19" rx="2" fill="#97373b" stroke="#dedede" stroke-width="0.75"/>
+    
+  <rect x="388" y="454" width="308" height="148" rx="2" fill="#f7f7f7" stroke="#dedede" stroke-width="1"/>
+  <text x="398" y="474" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#5d5e61" font-style="italic">// sled telemetry [light]</text>
+  <text x="398" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#744587">pub struct</tspan><tspan fill="#1f2124"> </tspan><tspan fill="#006874">Sled</tspan><tspan fill="#5d5e61"> {</tspan>
+  </text>
+  <text x="398" y="512" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#3e3b69">  slot</tspan><tspan fill="#5d5e61">: </tspan><tspan fill="#006874">u8</tspan><tspan fill="#5d5e61">,</tspan>
+  </text>
+  <text x="398" y="530" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#3e3b69">  rev</tspan><tspan fill="#5d5e61">: </tspan><tspan fill="#006874">&amp;str</tspan><tspan fill="#5d5e61">,</tspan>
+  </text>
+  <text x="398" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#5d5e61">}</tspan>
+  </text>
+  <text x="398" y="568" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#744587">fn</tspan><tspan fill="#1f2124"> </tspan><tspan fill="#545491">boot</tspan><tspan fill="#5d5e61">(</tspan><tspan fill="#bc4953" font-style="italic">n</tspan><tspan fill="#5d5e61">: </tspan><tspan fill="#006874">u8</tspan><tspan fill="#5d5e61">) </tspan><tspan fill="#8f5cad">-&gt;</tspan><tspan fill="#1f2124"> </tspan><tspan fill="#006874">bool</tspan><tspan fill="#5d5e61"> {</tspan>
+  </text>
+  <text x="398" y="586" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <tspan fill="#97373b">  println!</tspan><tspan fill="#5d5e61">(</tspan><tspan fill="#006c58">"gimlet-{n}"</tspan><tspan fill="#5d5e61">); </tspan><tspan fill="#755700">true</tspan>
+  </text>
+  </g>
+</svg>
