@@ -84,6 +84,15 @@ OXIDE_SCALES: dict[str, dict[int, tuple[float, float, float]]] = {
         300:  (0.308, 0.0750, 42.0),
         200:  (0.240, 0.0580, 42.0),
     },
+    # Warm olive-linen paper surface scale for Ferrugem Light (hue 103°)
+    "paper": {
+        1300: (0.950, 0.0325, 103.0),
+        1200: (0.928, 0.0340, 103.0),
+        1100: (0.902, 0.0350, 103.0),
+        1000: (0.874, 0.0355, 103.0),
+        900:  (0.844, 0.0345, 103.0),
+        800:  (0.748, 0.0310, 103.0),
+    },
     "neutral": {
         1300: (0.995, 0.0001, 260.0),
         1200: (0.975, 0.0001, 260.0),
@@ -375,20 +384,20 @@ def build_variant(name: str) -> dict[str, Any]:
         )
         cursor_fg = bg
     else:
-        # Light variant (Oxide [data-theme="light"])
-        bg = c("neutral", 1300)           # #fdfdfd
-        bg_dark = c("neutral", 1200)      # #f7f7f7
-        bg_raise = c("neutral", 1200)     # #f7f7f7
-        bg_secondary = c("neutral", 1100) # #eeeeee
-        bg_hover = c("neutral", 1000)     # #e6e6e6
-        bg_highlight = blend(c("neutral", 900), bg, 0.45)
+        # Light variant (warm olive-linen paper surfaces + Oxide light ink/accents)
+        bg = c("paper", 1300)             # #f2f0d7
+        bg_dark = c("paper", 1200)        # #ebe9cf
+        bg_raise = c("paper", 1200)       # #ebe9cf
+        bg_secondary = c("paper", 1100)   # #e2e0c6
+        bg_hover = c("paper", 1000)       # #d9d7bd
+        bg_highlight = blend(c("paper", 900), bg, 0.45)
         bg_visual = blend(c("green", 800), bg, 0.22)
         bg_search = blend(c("yellow", 800), bg, 0.32)
         bg_incsearch = c("green", 600)
 
-        border = c("neutral", 900)
-        border_subtle = c("neutral", 1000)
-        border_raise = c("neutral", 800)
+        border = c("paper", 900)
+        border_subtle = c("paper", 1000)
+        border_raise = c("paper", 800)
 
         fg = c("neutral", 200)            # Crisp ink (#1f2124)
         fg_raise = c("neutral", 0)        # Deep obsidian (#0b0e12)

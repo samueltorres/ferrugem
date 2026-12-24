@@ -30,7 +30,7 @@
 | **Ferrugem** *(Dark)* | `#06100d` | `#040a08` | `#e6e6e6` *(15.5:1)* | `#00d497` *(10.0:1)* | `#7e8382` *(5.0:1)* | Deep phosphor-tinted obsidian |
 | **Ferrugem Grass** | `#17211e` | `#0f1a17` | `#e6e6e6` *(13.2:1)* | `#00d497` *(8.5:1)* | `#858b89` *(4.8:1)* | Balanced lifted emerald-slate |
 | **Ferrugem Rusty** | `#1e110d` | `#170b07` | `#ede5e0` *(14.8:1)* | `#ff8b5d` *(8.0:1)* | `#8e8380` *(5.0:1)* | Warm iron-oxide rust-umber & forged copper |
-| **Ferrugem Light** | `#fdfdfd` | `#f7f7f7` | `#1f2124` *(15.9:1)* | `#006c58` *(6.3:1)* | `#5d5e61` *(6.4:1)* | Crisp Oxide `[data-theme="light"]` |
+| **Ferrugem Light** | `#f2f0d7` | `#ebe9cf` | `#1f2124` *(14.0:1)* | `#006c58` *(5.6:1)* | `#5d5e61` *(5.6:1)* | Soft warm olive-linen paper |
 
 ---
 
@@ -40,12 +40,12 @@
 
 | Role | Ferrugem (Dark) | Ferrugem Grass | Ferrugem Rusty | Ferrugem Light | Usage |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `bg` | `#06100d` | `#17211e` | `#1e110d` | `#fdfdfd` | Primary editor & terminal canvas |
-| `bg_dark` | `#040a08` | `#0f1a17` | `#170b07` | `#f7f7f7` | Sidebars, status bar, tab bar |
-| `bg_raise` | `#0d1715` | `#1f2926` | `#251915` | `#f7f7f7` | Floats, popovers, command palettes |
-| `bg_secondary` | `#131c19` | `#252f2c` | `#2c201c` | `#eeeeee` | Cursor line, inputs, secondary panels |
-| `bg_hover` | `#1b2321` | `#2b3532` | `#342824` | `#e6e6e6` | Interactive hover states |
-| `border` | `#2c3432` | `#37413e` | `#403532` | `#dedede` | 1px hairline borders & splits |
+| `bg` | `#06100d` | `#17211e` | `#1e110d` | `#f2f0d7` | Primary editor & terminal canvas |
+| `bg_dark` | `#040a08` | `#0f1a17` | `#170b07` | `#ebe9cf` | Sidebars, status bar, tab bar |
+| `bg_raise` | `#0d1715` | `#1f2926` | `#251915` | `#ebe9cf` | Floats, popovers, command palettes |
+| `bg_secondary` | `#131c19` | `#252f2c` | `#2c201c` | `#e2e0c6` | Cursor line, inputs, secondary panels |
+| `bg_hover` | `#1b2321` | `#2b3532` | `#342824` | `#d9d7bd` | Interactive hover states |
+| `border` | `#2c3432` | `#37413e` | `#403532` | `#cfcdb4` | 1px hairline borders & splits |
 | `fg` | `#e6e6e6` | `#e6e6e6` | `#ede5e0` | `#1f2124` | Primary code foreground |
 | `accent` | `#00d497` | `#00d497` | `#ff8b5d` | `#006c58` | Cursor, active line nr, focus, primary signal |
 
